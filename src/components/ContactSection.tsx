@@ -1,0 +1,334 @@
+import React, { useState, useEffect } from 'react';
+import { InquiryForm } from '../types';
+import { Mail, MapPin, Send, CheckCircle2, Globe, ShieldCheck, Clock } from 'lucide-react';
+
+interface ContactSectionProps {
+  prepopulatedProject?: string;
+}
+
+export const ContactSection: React.FC<ContactSectionProps> = ({ prepopulatedProject }) => {
+  const [formData, setFormData] = useState<InquiryForm>({
+    name: '',
+    organization: '',
+    email: '',
+    projectType: 'Spatial Light Installation',
+    budgetTier: '$250k – $500k',
+    timeline: 'Q3/Q4 2026',
+    location: 'Tokyo / APAC',
+    message: prepopulatedProject ? `Inquiry regarding similar commission to "${prepopulatedProject}".` : '',
+  });
+
+  useEffect(() => {
+    if (prepopulatedProject) {
+      setFormData((prev) => ({
+        ...prev,
+        message: `Inquiry regarding similar commission to "${prepopulatedProject}".`,
+      }));
+    }
+  }, [prepopulatedProject]);
+
+  const [submitted, setSubmitted] = useState(false);
+  const [refCode, setRefCode] = useState('');
+
+  const projectTypes = [
+    'Spatial Light Installation',
+    'Kinetic Architecture Facade',
+    'Generative AI Dome Projection',
+    'Acoustic Resonance Sanctuary',
+    'Museum Permanent Exhibition',
+    'Private Art Commission',
+  ];
+
+  const budgetTiers = [
+    '$100k – $250k',
+    '$250k – $500k',
+    '$500k – $1M',
+    '$1M+ Architectural Scale',
+  ];
+
+  const timelines = [
+    'Immediate (Q1/Q2 2026)',
+    'Mid-term (Q3/Q4 2026)',
+    'Long-term (2027+ Planning)',
+  ];
+
+  const locations = [
+    'Tokyo / Japan & APAC',
+    'London / UK & Europe',
+    'Dubai / Middle East',
+    'New York / Americas',
+    'Other International Location',
+  ];
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const code = 'CMA-' + Math.floor(100000 + Math.random() * 900000);
+    setRefCode(code);
+    setSubmitted(true);
+  };
+
+  return (
+    <div className="bg-white min-h-screen text-zinc-900 pb-24">
+      {/* Editorial Header */}
+      <div className="border-b border-zinc-200 bg-zinc-50/50 py-12 md:py-16">
+        <div className="max-w-7xl mx-auto px-4 md:px-8 space-y-4">
+          <div className="flex items-center gap-3 font-mono text-xs font-semibold tracking-widest text-[#E59400] uppercase">
+            <img
+              src="https://www.cmadigital.art/assets/CMAdigital_logo.webp"
+              alt="CMA Digital Logo"
+              referrerPolicy="no-referrer"
+              className="h-5 w-auto object-contain"
+            />
+            <span className="w-2 h-2 rounded-full bg-[#E59400]"></span>
+            <span>COMMISSION INQUIRIES &amp; CURATORIAL CONTACT</span>
+          </div>
+
+          <h1 className="font-playfair text-4xl sm:text-6xl md:text-7xl font-bold text-zinc-900 tracking-tight leading-tight">
+            Initiate a Commission <br />
+            <span className="font-serif-editorial italic text-zinc-600 font-normal text-2xl sm:text-4xl">
+              CMA Digital Studio Dossier
+            </span>
+          </h1>
+          <p className="font-sans-body text-zinc-600 max-w-2xl text-sm leading-relaxed">
+            We accept a limited number of high-impact architectural commissions and museum exhibitions each year to ensure uncompromising artistic precision.
+          </p>
+        </div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 md:px-8 pt-12 space-y-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          {/* Left Col: Contact Form */}
+          <div className="lg:col-span-7 bg-white p-6 md:p-10 border border-zinc-200 card-shadow rounded-sm">
+            {submitted ? (
+              <div className="p-8 bg-zinc-50 border border-[#E59400] space-y-6 text-center font-mono rounded-sm">
+                <div className="w-12 h-12 bg-[#E59400] text-white mx-auto flex items-center justify-center rounded-full">
+                  <CheckCircle2 className="w-6 h-6" />
+                </div>
+                <div className="space-y-2">
+                  <h3 className="font-playfair font-bold text-2xl text-zinc-900">INQUIRY DISPATCHED</h3>
+                  <p className="text-zinc-600 text-xs font-sans-body">
+                    Your project dossier has been securely logged with Principal Murtaza Ali and studio leadership.
+                  </p>
+                </div>
+
+                <div className="p-4 bg-white border border-zinc-200 text-xs text-left space-y-1 rounded-sm">
+                  <div>REFERENCE DOSSIER ID: <span className="text-[#E59400] font-bold">{refCode}</span></div>
+                  <div>COMMISSION TYPE: <span className="text-zinc-800 font-semibold">{formData.projectType}</span></div>
+                  <div>LOCATION NODE: <span className="text-zinc-800 font-semibold">{formData.location}</span></div>
+                </div>
+
+                <p className="text-[11px] text-zinc-500">
+                  A studio representative will contact you via email within 24–48 hours.
+                </p>
+
+                <button
+                  onClick={() => setSubmitted(false)}
+                  className="px-6 py-2 bg-zinc-900 text-white font-sans-body text-xs uppercase tracking-wider rounded-sm hover:bg-[#E59400] transition-colors"
+                >
+                  SUBMIT ANOTHER INQUIRY
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-6 font-sans-body text-xs">
+                <div className="text-[#E59400] font-mono font-bold uppercase tracking-wider text-xs border-b border-zinc-200 pb-3">
+                  PROJECT DOSSIER FORM
+                </div>
+
+                {/* Name & Organization */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <label className="text-zinc-700 block font-mono font-semibold uppercase text-[11px]">YOUR NAME *</label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="e.g. Kenji Takahashi"
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      className="w-full bg-zinc-50 border border-zinc-200 p-3 text-zinc-900 focus:border-[#E59400] focus:bg-white focus:outline-none rounded-sm transition-colors text-sm"
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="text-zinc-700 block font-mono font-semibold uppercase text-[11px]">ORGANIZATION / MUSEUM *</label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="e.g. Mori Art Foundation"
+                      value={formData.organization}
+                      onChange={(e) => setFormData({ ...formData, organization: e.target.value })}
+                      className="w-full bg-zinc-50 border border-zinc-200 p-3 text-zinc-900 focus:border-[#E59400] focus:bg-white focus:outline-none rounded-sm transition-colors text-sm"
+                    />
+                  </div>
+                </div>
+
+                {/* Email & Location */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <label className="text-zinc-700 block font-mono font-semibold uppercase text-[11px]">DIRECT EMAIL *</label>
+                    <input
+                      type="email"
+                      required
+                      placeholder="curator@moriart.org"
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      className="w-full bg-zinc-50 border border-zinc-200 p-3 text-zinc-900 focus:border-[#E59400] focus:bg-white focus:outline-none rounded-sm transition-colors text-sm"
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="text-zinc-700 block font-mono font-semibold uppercase text-[11px]">LOCATION NODE *</label>
+                    <select
+                      value={formData.location}
+                      onChange={(e) => setFormData({ ...formData, location: e.target.value })}
+                      className="w-full bg-zinc-50 border border-zinc-200 p-3 text-zinc-900 focus:border-[#E59400] focus:bg-white focus:outline-none rounded-sm transition-colors text-sm"
+                    >
+                      {locations.map((loc, i) => (
+                        <option key={i} value={loc}>
+                          {loc}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                {/* Project Type */}
+                <div className="space-y-2">
+                  <label className="text-zinc-700 block font-mono font-semibold uppercase text-[11px]">COMMISSION CATEGORY *</label>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {projectTypes.map((type) => (
+                      <button
+                        key={type}
+                        type="button"
+                        onClick={() => setFormData({ ...formData, projectType: type })}
+                        className={`p-3 text-left border text-xs rounded-sm transition-all ${
+                          formData.projectType === type
+                            ? 'border-[#E59400] bg-amber-50/70 text-zinc-900 font-bold shadow-xs'
+                            : 'border-zinc-200 bg-zinc-50 text-zinc-600 hover:border-zinc-300'
+                        }`}
+                      >
+                        {type}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Budget Tier & Timeline */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <label className="text-zinc-700 block font-mono font-semibold uppercase text-[11px]">ESTIMATED BUDGET TIER *</label>
+                    <select
+                      value={formData.budgetTier}
+                      onChange={(e) => setFormData({ ...formData, budgetTier: e.target.value })}
+                      className="w-full bg-zinc-50 border border-zinc-200 p-3 text-zinc-900 focus:border-[#E59400] focus:bg-white focus:outline-none rounded-sm transition-colors text-sm"
+                    >
+                      {budgetTiers.map((b, i) => (
+                        <option key={i} value={b}>
+                          {b}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="text-zinc-700 block font-mono font-semibold uppercase text-[11px]">TARGET TIMELINE *</label>
+                    <select
+                      value={formData.timeline}
+                      onChange={(e) => setFormData({ ...formData, timeline: e.target.value })}
+                      className="w-full bg-zinc-50 border border-zinc-200 p-3 text-zinc-900 focus:border-[#E59400] focus:bg-white focus:outline-none rounded-sm transition-colors text-sm"
+                    >
+                      {timelines.map((t, i) => (
+                        <option key={i} value={t}>
+                          {t}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                {/* Message */}
+                <div className="space-y-2">
+                  <label className="text-zinc-700 block font-mono font-semibold uppercase text-[11px]">PROJECT BRIEF &amp; SPATIAL REQUIREMENTS *</label>
+                  <textarea
+                    rows={4}
+                    required
+                    placeholder="Describe your architectural site dimensions, structural considerations, and creative vision..."
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    className="w-full bg-zinc-50 border border-zinc-200 p-3 text-zinc-900 focus:border-[#E59400] focus:bg-white focus:outline-none font-sans-body text-sm rounded-sm transition-colors"
+                  ></textarea>
+                </div>
+
+                {/* Submit Button */}
+                <button
+                  type="submit"
+                  className="w-full py-4 bg-[#E59400] text-white font-sans-body font-bold text-xs uppercase tracking-wider hover:bg-zinc-900 transition-colors flex items-center justify-center gap-2 rounded-sm shadow-md"
+                >
+                  <span>TRANSMIT COMMISSION DOSSIER</span>
+                  <Send className="w-4 h-4" />
+                </button>
+              </form>
+            )}
+          </div>
+
+          {/* Right Col: Direct Channels & Atelier Nodes */}
+          <div className="lg:col-span-5 space-y-8 font-mono text-xs">
+            {/* Direct Communication */}
+            <div className="bg-zinc-50 p-6 border border-zinc-200 card-shadow rounded-sm space-y-4">
+              <h3 className="text-[#E59400] font-bold uppercase tracking-wider text-xs border-b border-zinc-200 pb-3">
+                DIRECT STUDIO CONTACT
+              </h3>
+
+              <div className="space-y-3">
+                <div className="flex items-center gap-3 text-zinc-800 p-3 bg-white border border-zinc-200 rounded-sm">
+                  <Mail className="w-4 h-4 text-[#E59400]" />
+                  <div>
+                    <div className="text-[10px] text-zinc-500 font-semibold">COMMISSIONS &amp; PRESS</div>
+                    <div className="text-zinc-900 font-bold">commissions@cmadigital.art</div>
+                  </div>
+                </div>
+
+                <a
+                  href="https://www.cmabiz.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 text-zinc-800 p-3 bg-white border border-zinc-200 rounded-sm hover:border-[#E59400] transition-colors"
+                >
+                  <Globe className="w-4 h-4 text-[#E59400]" />
+                  <div>
+                    <div className="text-[10px] text-zinc-500 font-semibold">PRINCIPAL SITE (CENTRIC MARQUE ARTS)</div>
+                    <div className="text-[#E59400] font-bold underline">https://www.cmabiz.com</div>
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            {/* Global Studio Nodes */}
+            <div className="bg-zinc-50 p-6 border border-zinc-200 card-shadow rounded-sm space-y-4">
+              <h3 className="text-[#E59400] font-bold uppercase tracking-wider text-xs border-b border-zinc-200 pb-3">
+                ATELIER LOCATIONS
+              </h3>
+
+              <div className="space-y-3">
+                <div className="p-3 bg-white border border-zinc-200 rounded-sm space-y-1">
+                  <div className="text-zinc-900 font-bold">TOKYO (MAIN ATELIER)</div>
+                  <div className="text-zinc-600 text-[11px]">Roppongi Hills Mori Tower, Minato City, Tokyo 106-6108</div>
+                </div>
+
+                <div className="p-3 bg-white border border-zinc-200 rounded-sm space-y-1">
+                  <div className="text-zinc-900 font-bold">LONDON (EUROPEAN HUB)</div>
+                  <div className="text-zinc-600 text-[11px]">Shoreditch Design Pavilion, London EC2A 3AY</div>
+                </div>
+
+                <div className="p-3 bg-white border border-zinc-200 rounded-sm space-y-1">
+                  <div className="text-zinc-900 font-bold">DUBAI (MIDDLE EAST ATELIER)</div>
+                  <div className="text-zinc-600 text-[11px]">Dubai Design District (D3), Building 7, UAE</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+

@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@layer utilities {
+  .font-playfair {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+  .font-serif-editorial {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+  .font-mono-code {
+    font-family: 'Space Mono', monospace;
+  }
+  .font-sans-body {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+}
+
+/* Custom theme variables and light art magazine styles */
+:root {
+  --color-accent: #E59400;
+  --color-bg: #FFFFFF;
+  --color-surface: #FAFAFA;
+  --color-border: #E4E4E7;
+  --color-border-subtle: #F4F4F5;
+  --color-slate-gray: #71717A;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: #FFFFFF;
+  color: #18181B;
+}
+
+/* Custom Scrollbar for Light Magazine */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFFFFF;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D4D4D8;
+  border-radius: 0px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #E59400;
+}
+
+.border-accent {
+  border-color: #E59400;
+}
+
+.text-accent {
+  color: #E59400;
+}
+
+.bg-accent {
+  background-color: #E59400;
+}
+
+/* Clean magazine card shadow */
+.card-shadow {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.card-shadow-hover:hover {
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+}
+
+/* Magazine paper background effect */
+.paper-bg {
+  background-color: #FAFAFA;
+}
+

@@ -1,0 +1,6 @@
+{
+  "name": "CMA Digital",
+  "description": "Editorial art-magazine single-page website for experiential design studio CMA Digital (cmadigital.art).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
