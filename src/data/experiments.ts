@@ -2,70 +2,94 @@ import { Experiment } from '../types';
 
 export const EXPERIMENTS: Experiment[] = [
   {
-    id: 'ethereal-vapors',
-    title: 'Ethereal Vapors: Fluidity Study',
-    subtitle: 'Exploring fluidity and cryogenic light interactions.',
-    category: 'Shader Synthesis',
-    description: 'A research study investigating non-Newtonian fluid simulations rendered through real-time volumetric smoke and optical refraction nodes.',
-    date: '2025',
-    image: 'https://cmadigital.art/wp-content/uploads/2021/07/mt1.webp',
-    tags: ['FLUID SYNTHESIS', 'VOLUMETRIC SHADERS'],
-    aspectRatio: 'aspect-[3/4]'
-  },
-  {
-    id: 'kinetic-light-grid',
-    title: 'Photonic Array: Volumetric Mesh',
-    subtitle: 'Motorized LED node density testing for atrium spaces.',
-    category: 'Kinetic Hardware',
-    description: 'Physical spatial test rig consisting of suspended LED light points responding to spatial ultrasonic tracking arrays.',
-    date: '2025',
-    image: 'https://cmadigital.art/wp-content/uploads/2021/07/ROH_2.webp',
-    tags: ['HARDWARE LAB', 'VOLUMETRIC MESH'],
-    aspectRatio: 'aspect-[4/3]'
-  },
-  {
-    id: 'glitch-dimension',
-    title: 'Fragmented Vector Fields',
-    subtitle: 'Deconstructing algorithmic geometry in raw space.',
-    category: 'Generative AI',
-    description: 'An inquiry into computational art errors, noise artifacts, and latent diffusion spatial displacement.',
-    date: '2025',
-    image: 'https://cmadigital.art/wp-content/uploads/2021/07/experience-thumb-1.webp',
-    tags: ['NEURAL NOISE', 'LASER PROJECTION'],
-    aspectRatio: 'aspect-[16/9]'
-  },
-  {
-    id: 'acoustic-nodes',
-    title: 'Standing Waves & Sub-Bass Resonances',
-    subtitle: 'Visualizing subterranean sound pressure.',
-    category: 'Acoustic Resonance',
-    description: 'Mapping standing wave nodes using fine silica particles and laser diffraction plane sheets.',
-    date: '2025',
-    image: 'https://cmadigital.art/wp-content/uploads/2021/07/darkside.png',
-    tags: ['SUB-BASS ACOUSTICS', 'STANDING WAVES'],
+    id: 'td-circel-00',
+    title: 'Orbital Resonance Ring 00',
+    subtitle: 'Circular feedback dynamics and radial harmonics rendered live in TouchDesigner.',
+    category: 'TouchDesigner Live',
+    description: 'A generative circular wave study modulating orbital particle rings through real-time audio frequency telemetry.',
+    date: '2026',
+    image: 'https://www.cmadigital.art/assets/experiments/circel_Murtaza_Ali_00.webp',
+    tags: ['ORBITAL RESONANCE', 'RADIAL HARMONICS', 'TOUCHDESIGNER'],
     aspectRatio: 'aspect-[1/1]'
   },
   {
-    id: 'dichroic-prisms',
-    title: 'Dichroic Glass Refraction',
-    subtitle: 'High-intensity coherent diode rays passed through optical coatings.',
-    category: 'Optics & Glass',
-    description: 'Custom coated glass prism testing for spatial installations.',
-    date: '2025',
-    image: 'https://cmadigital.art/wp-content/uploads/2021/07/mt2.webp',
-    tags: ['DICHROIC GLASS', 'PRISM REFRACTION'],
-    aspectRatio: 'aspect-[3/2]'
+    id: 'td-distorted-lines-01',
+    title: 'Distorted Linear Vector Fields 01',
+    subtitle: 'High-density linear signal interference and optical vector shearing.',
+    category: 'Data Driven',
+    description: 'A live video-driven signal modulation creating parallel distorted line lattices and high-frequency optical phase shifts.',
+    date: '2026',
+    image: 'https://www.cmadigital.art/assets/experiments/distorted_lines_Murtaza_Ali_01.webp',
+    tags: ['LINEAR VECTOR', 'SIGNAL SHEARING', 'OPTICAL GRID'],
+    aspectRatio: 'aspect-[16/10]'
   },
   {
-    id: 'quantum-point-clouds',
-    title: 'Swarm Vectors & Point Clouds',
-    subtitle: 'Simulating crowd movement dynamics inside gallery spaces.',
-    category: 'Spatial Computation',
-    description: 'LiDAR telemetry converted into real-time particle vector fields for urban media facades.',
-    date: '2025',
-    image: 'https://cmadigital.art/wp-content/uploads/2021/07/mt3.webp',
-    tags: ['LIDAR TELEMETRY', 'POINT CLOUDS'],
-    aspectRatio: 'aspect-[4/5]'
+    id: 'td-distorted-urdu-01',
+    title: 'Calligraphic Deconstruction 01',
+    subtitle: 'Typographic displacement mapping Urdu letterforms in live feedback loops.',
+    category: 'Calligraphic Video',
+    description: 'An experimental typography synthesis distorting classic Urdu script into organic, reactive data waves using TouchDesigner TOP nodes.',
+    date: '2026',
+    image: 'https://www.cmadigital.art/assets/experiments/distorted_random_urdu_Murtaza_Ali_01.webp',
+    tags: ['URDU TYPOGRAPHY', 'CALLIGRAPHIC SYNTHESIS', 'FEEDBACK LOOPS'],
+    aspectRatio: 'aspect-[4/3]'
+  },
+  {
+    id: 'td-distorted-white-blue-01',
+    title: 'Distorted Chromatic Wavefields 01',
+    subtitle: 'Generative particle displacement driven by incoming audio frequency vectors.',
+    category: 'TouchDesigner Live',
+    description: 'An interactive signal modulation experiment transforming real-time telemetry into distorted cyan and white fluid textures.',
+    date: '2026',
+    image: 'https://www.cmadigital.art/assets/experiments/distorted_white_blue_Murtaza_Ali_01.webp',
+    tags: ['AUDIO REACTIVE', 'SIGNAL MODULATION', 'TOUCHDESIGNER'],
+    aspectRatio: 'aspect-[3/4]'
+  },
+  {
+    id: 'td-distorted-white-blue-02',
+    title: 'Distorted Chromatic Wavefields 02',
+    subtitle: 'Real-time TouchDesigner signal network with live video feedback loops.',
+    category: 'Video Feedback',
+    description: 'A live data-driven video feedback synthesis generating high-contrast blue and white distorted optical interference patterns.',
+    date: '2026',
+    image: 'https://www.cmadigital.art/assets/experiments/distorted_white_blue_Murtaza_Ali_02.webp',
+    tags: ['TOUCHDESIGNER', 'LIVE VIDEO SYNTHESIS', 'OPTICAL FEEDBACK'],
+    aspectRatio: 'aspect-[16/10]'
+  },
+  {
+    id: 'td-birds-00',
+    title: 'Avian Swarm Intelligence 00',
+    subtitle: 'Boids flocking algorithm rendered through real-time volumetric point clouds.',
+    category: 'Generative Swarm',
+    description: 'A TouchDesigner flocking simulation simulating organic bird flight vectors and dynamic particle dispersals.',
+    date: '2026',
+    image: 'https://www.cmadigital.art/assets/experiments/touchdesigner_birds_Murtaza_Ali_00.webp',
+    tags: ['BOIDS FLOCKING', 'POINT CLOUDS', 'SWARM DYNAMICS'],
+    aspectRatio: 'aspect-[4/3]'
+  },
+  {
+    id: 'td-cube-00',
+    title: 'Isometric Volumetric Cube 00',
+    subtitle: 'Geometric spatial mapping and GLSL lighting refraction inside a 3D bounding box.',
+    category: '3D Geometry',
+    description: 'A TouchDesigner 3D geometry matrix distorting isometric cube structures through real-time noise operators and light reflections.',
+    date: '2026',
+    image: 'https://www.cmadigital.art/assets/experiments/touchdesigner_cube_Murtaza_Ali_00.webp',
+    tags: ['3D GEOMETRY', 'GLSL LIGHTING', 'ISOMETRIC MESH'],
+    aspectRatio: 'aspect-[1/1]'
+  },
+  {
+    id: 'td-spread-00',
+    title: 'Fluid Dispersion Array 00',
+    subtitle: 'Volumetric particle spread and non-Newtonian noise diffusion.',
+    category: 'TouchDesigner Live',
+    description: 'A high-resolution particle dispersion network visualizing fluid energy dynamics and organic wave propagation.',
+    date: '2026',
+    image: 'https://www.cmadigital.art/assets/experiments/touchdesigner_spread_Murtaza_Ali_00.webp',
+    tags: ['PARTICLE SPREAD', 'NOISE DIFFUSION', 'TOUCHDESIGNER'],
+    aspectRatio: 'aspect-[16/9]'
   }
 ];
+
+
 

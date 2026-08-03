@@ -21,7 +21,7 @@ export const ArtistSection: React.FC<ArtistSectionProps> = ({ onNavigateSection 
           <h1 className="font-playfair text-4xl sm:text-6xl font-bold text-zinc-900 tracking-tight leading-tight">
             Murtaza Ali <br />
             <span className="font-serif-editorial italic text-zinc-600 font-normal text-2xl sm:text-4xl">
-              Filmmaker &amp; Multidisciplinary Artist
+              Filmmaker &amp; Multidisciplinary Artist - principle artist at cma digital
             </span>
           </h1>
         </div>

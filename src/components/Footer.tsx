@@ -35,7 +35,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectSection }) => {
               <div>FOUNDER: <span className="text-white font-semibold">Seema Hameed</span></div>
               <div>PRINCIPAL: <span className="text-white font-semibold">Murtaza Ali</span></div>
               <div>PRINCIPAL SITE: <a href="https://www.cmabiz.com" target="_blank" rel="noopener noreferrer" className="text-white font-semibold underline hover:text-amber-400 transition-colors">www.cmabiz.com</a></div>
-              <div>INQUIRIES: <span className="text-zinc-300">commissions@cmadigital.art</span></div>
+              <div>INQUIRIES: <a href="mailto:contact@cmadigital.art" className="text-zinc-300 hover:text-white underline transition-colors">contact@cmadigital.art</a></div>
             </div>
           </div>
 

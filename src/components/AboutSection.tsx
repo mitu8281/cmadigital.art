@@ -18,6 +18,18 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigateSection })
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitted(true);
+
+    const subject = encodeURIComponent(`Commission Inquiry - ${formData.name} (${formData.organization || 'Individual'})`);
+    const body = encodeURIComponent(
+      `CMA DIGITAL ART STUDIO - INQUIRY\n\n` +
+      `Name: ${formData.name}\n` +
+      `Organization: ${formData.organization}\n` +
+      `Email Address: ${formData.email}\n\n` +
+      `Message / Brief:\n${formData.message}`
+    );
+
+    // Open user's email client addressed directly to contact@cmadigital.art
+    window.location.href = `mailto:contact@cmadigital.art?subject=${subject}&body=${body}`;
   };
 
   return (
@@ -250,13 +262,13 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigateSection })
               </h3>
 
               <div className="space-y-3 font-sans-body">
-                <div className="flex items-center gap-3 text-zinc-800 p-3 bg-white rounded-sm">
+                <a href="mailto:contact@cmadigital.art" className="flex items-center gap-3 text-zinc-800 p-3 bg-white rounded-sm hover:bg-zinc-100 transition-colors">
                   <Mail className="w-4 h-4 text-zinc-800" />
                   <div>
                     <div className="text-[10px] text-zinc-500 font-semibold font-mono">INQUIRIES</div>
-                    <div className="text-zinc-900 font-bold">commissions@cmadigital.art</div>
+                    <div className="text-zinc-900 font-bold underline">contact@cmadigital.art</div>
                   </div>
-                </div>
+                </a>
 
                 <a href="https://www.cmabiz.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-zinc-800 p-3 bg-white rounded-sm hover:bg-zinc-100 transition-colors">
                   <Globe className="w-4 h-4 text-zinc-800" />

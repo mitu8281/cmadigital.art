@@ -65,6 +65,23 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prepopulatedProj
     const code = 'CMA-' + Math.floor(100000 + Math.random() * 900000);
     setRefCode(code);
     setSubmitted(true);
+
+    const subject = encodeURIComponent(`Commission Inquiry [${code}] - ${formData.projectType} (${formData.name})`);
+    const body = encodeURIComponent(
+      `CMA DIGITAL ART STUDIO - COMMISSION DOSSIER\n` +
+      `Reference ID: ${code}\n\n` +
+      `Client / Curator: ${formData.name}\n` +
+      `Organization: ${formData.organization}\n` +
+      `Direct Email: ${formData.email}\n` +
+      `Location Node: ${formData.location}\n\n` +
+      `Commission Category: ${formData.projectType}\n` +
+      `Estimated Budget: ${formData.budgetTier}\n` +
+      `Target Timeline: ${formData.timeline}\n\n` +
+      `Project Brief & Spatial Requirements:\n${formData.message}`
+    );
+
+    // Open user's email client addressed directly to contact@cmadigital.art
+    window.location.href = `mailto:contact@cmadigital.art?subject=${subject}&body=${body}`;
   };
 
   return (
@@ -294,13 +311,16 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prepopulatedProj
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3 text-zinc-800 p-3 bg-white border border-zinc-200 rounded-sm">
+                <a
+                  href="mailto:contact@cmadigital.art"
+                  className="flex items-center gap-3 text-zinc-800 p-3 bg-white border border-zinc-200 rounded-sm hover:border-[#E59400] transition-colors"
+                >
                   <Mail className="w-4 h-4 text-[#E59400]" />
                   <div>
                     <div className="text-[10px] text-zinc-500 font-semibold">COMMISSIONS &amp; PRESS</div>
-                    <div className="text-zinc-900 font-bold">commissions@cmadigital.art</div>
+                    <div className="text-zinc-900 font-bold underline">contact@cmadigital.art</div>
                   </div>
-                </div>
+                </a>
 
                 <a
                   href="https://www.cmabiz.com"
