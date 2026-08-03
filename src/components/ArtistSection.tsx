@@ -21,7 +21,7 @@ export const ArtistSection: React.FC<ArtistSectionProps> = ({ onNavigateSection 
           <h1 className="font-playfair text-4xl sm:text-6xl font-bold text-zinc-900 tracking-tight leading-tight">
             Murtaza Ali <br />
             <span className="font-serif-editorial italic text-zinc-600 font-normal text-2xl sm:text-4xl">
-              Filmmaker, Multidisciplinary Artist &amp; Founder of Centric Marque Arts
+              Filmmaker &amp; Multidisciplinary Artist
             </span>
           </h1>
         </div>
@@ -44,7 +44,6 @@ export const ArtistSection: React.FC<ArtistSectionProps> = ({ onNavigateSection 
               <div className="absolute bottom-6 left-6 right-6 space-y-1 font-mono text-xs text-white">
                 <div className="text-white font-bold text-base font-playfair">MURTAZA ALI</div>
                 <div className="text-zinc-200">PRINCIPAL / MULTIDISCIPLINARY ARTIST</div>
-                <div className="text-zinc-400 text-[10px]">FOUNDER OF CENTRIC MARQUE ARTS</div>
               </div>
             </div>
 
@@ -80,7 +79,7 @@ export const ArtistSection: React.FC<ArtistSectionProps> = ({ onNavigateSection 
           <div className="lg:col-span-7 space-y-8 font-sans-body">
             <div className="space-y-6 text-zinc-700 text-base md:text-lg leading-relaxed">
               <p>
-                <strong>Murtaza Ali</strong> is a Pakistani filmmaker, producer, multidisciplinary artist, and founder of <strong>Centric Marque Arts</strong>. With over two decades of experience spanning film, animation, immersive media, and large-scale cultural productions, his work sits at the intersection of art, technology, and storytelling.
+                <strong>Murtaza Ali</strong> is a Pakistani filmmaker, producer, and multidisciplinary artist. With over two decades of experience spanning film, animation, immersive media, and large-scale cultural productions, his work sits at the intersection of art, technology, and storytelling.
               </p>
 
               <p>
