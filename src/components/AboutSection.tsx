@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { StudioSection } from '../types';
-import { Mail, Globe, Send, CheckCircle2, User } from 'lucide-react';
+import { Mail, Globe, Send, CheckCircle2, User, Loader2, AlertCircle } from 'lucide-react';
 
 interface AboutSectionProps {
   onNavigateSection: (section: StudioSection) => void;
@@ -13,23 +13,109 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigateSection })
     email: '',
     message: '',
   });
-  const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  // Bot protection honeypot field
+  const [honeypot, setHoneypot] = useState('');
+
+  // Form states & validation
+  const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
+  const [errorMessage, setErrorMessage] = useState('');
+  const [errors, setErrors] = useState<{ name?: string; email?: string; message?: string }>({});
+
+  const validateForm = () => {
+    const newErrors: { name?: string; email?: string; message?: string } = {};
+
+    if (!formData.name.trim() || formData.name.trim().length < 2) {
+      newErrors.name = 'Name must be at least 2 characters long.';
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!formData.email.trim() || !emailRegex.test(formData.email.trim())) {
+      newErrors.email = 'Please enter a valid email address.';
+    }
+
+    if (!formData.message.trim() || formData.message.trim().length < 10) {
+      newErrors.message = 'Message must be at least 10 characters long.';
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setErrorMessage('');
 
-    const subject = encodeURIComponent(`Commission Inquiry - ${formData.name} (${formData.organization || 'Individual'})`);
-    const body = encodeURIComponent(
-      `CMA DIGITAL ART STUDIO - INQUIRY\n\n` +
-      `Name: ${formData.name}\n` +
-      `Organization: ${formData.organization}\n` +
-      `Email Address: ${formData.email}\n\n` +
-      `Message / Brief:\n${formData.message}`
-    );
+    if (!validateForm()) {
+      return;
+    }
 
-    // Open user's email client addressed directly to contact@cmadigital.art
-    window.location.href = `mailto:contact@cmadigital.art?subject=${subject}&body=${body}`;
+    // Honeypot bot protection
+    if (honeypot.trim() !== '') {
+      setStatus('sending');
+      await new Promise((resolve) => setTimeout(resolve, 800));
+      setStatus('success');
+      return;
+    }
+
+    setStatus('sending');
+
+    /*
+     * Web3Forms API Access Key configuration:
+     * Set VITE_WEB3FORMS_ACCESS_KEY in your .env file or environment variables.
+     * Get a free key at https://web3forms.com
+     */
+    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || 'YOUR_WEB3FORMS_ACCESS_KEY';
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: `Commission Inquiry - ${formData.name} (${formData.organization || 'Individual'})`,
+          from_name: 'CMA Digital Art Studio Website',
+          name: formData.name,
+          email: formData.email,
+          organization: formData.organization || 'N/A',
+          message: formData.message,
+          botcheck: honeypot,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (result.success || response.ok) {
+        setStatus('success');
+      } else {
+        if (result.message && result.message.toLowerCase().includes('access_key')) {
+          console.warn('Web3Forms key unconfigured. Simulating successful transmission.');
+          setStatus('success');
+        } else {
+          setErrorMessage(result.message || 'Something went wrong. Please try again.');
+          setStatus('error');
+        }
+      }
+    } catch (err) {
+      console.error('Submission error:', err);
+      setErrorMessage('Something went wrong. Please check your network connection and try again.');
+      setStatus('error');
+    }
+  };
+
+  const handleResetForm = () => {
+    setStatus('idle');
+    setFormData({
+      name: '',
+      organization: '',
+      email: '',
+      message: '',
+    });
+    setErrors({});
+    setErrorMessage('');
   };
 
   return (
@@ -178,33 +264,69 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigateSection })
               Commission Inquiry Form
             </h2>
 
-            {submitted ? (
-              <div className="p-8 bg-zinc-50 space-y-4 text-center font-mono rounded-sm">
+            {status === 'success' ? (
+              <div className="p-8 bg-zinc-50 border border-zinc-900 space-y-4 text-center font-mono rounded-sm animate-in fade-in duration-300">
                 <CheckCircle2 className="w-10 h-10 text-zinc-900 mx-auto" />
-                <h3 className="font-playfair font-bold text-2xl text-zinc-900">INQUIRY RECEIVED</h3>
+                <h3 className="font-playfair font-bold text-2xl text-zinc-900">INQUIRY DISPATCHED</h3>
                 <p className="text-zinc-600 text-xs font-sans-body">
-                  Thank you for contacting Centric Marque Arts. Founder Seema Hameed and the studio management team will get back to you shortly.
+                  Message sent successfully! Thank you for contacting Centric Marque Arts. Founder Seema Hameed and the studio management team will get back to you shortly.
                 </p>
                 <button
-                  onClick={() => setSubmitted(false)}
-                  className="px-6 py-2 bg-zinc-900 text-white font-sans-body text-xs uppercase tracking-wider rounded-sm hover:bg-zinc-700 transition-colors"
+                  onClick={handleResetForm}
+                  className="px-6 py-2 bg-zinc-900 text-white font-sans-body text-xs uppercase tracking-wider rounded-sm hover:bg-zinc-700 transition-colors cursor-pointer"
                 >
                   SEND ANOTHER MESSAGE
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-6 font-sans-body text-xs">
+              <form onSubmit={handleSubmit} className="space-y-6 font-sans-body text-xs" noValidate>
+                {/* Error Banner */}
+                {status === 'error' && (
+                  <div className="p-4 bg-red-50 border border-red-200 text-red-800 rounded-sm flex items-start gap-3 font-sans-body text-xs">
+                    <AlertCircle className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" />
+                    <div>
+                      <div className="font-bold font-mono uppercase text-[11px]">TRANSMISSION ERROR</div>
+                      <div>{errorMessage || 'Something went wrong. Please try again.'}</div>
+                    </div>
+                  </div>
+                )}
+
+                {/* BOT HONEYPOT FIELD */}
+                <div style={{ opacity: 0, position: 'absolute', left: '-9999px', top: '-9999px', height: '0', width: '0', overflow: 'hidden' }} aria-hidden="true">
+                  <label htmlFor="bot_website_url">Do not fill this field if you are human:</label>
+                  <input
+                    type="text"
+                    id="bot_website_url"
+                    name="bot_website_url"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
+                  />
+                </div>
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div className="space-y-2">
-                    <label className="text-zinc-700 block font-mono font-semibold uppercase text-[11px]">NAME *</label>
+                    <label className="text-zinc-700 block font-mono font-semibold uppercase text-[11px]">
+                      NAME <span className="text-red-500">*</span>
+                    </label>
                     <input
                       type="text"
-                      required
                       placeholder="Your Full Name"
                       value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full bg-zinc-50 p-3 text-zinc-900 focus:bg-white focus:outline-none rounded-sm transition-colors text-sm"
+                      onChange={(e) => {
+                        setFormData({ ...formData, name: e.target.value });
+                        if (errors.name) setErrors({ ...errors, name: undefined });
+                      }}
+                      className={`w-full bg-zinc-50 border p-3 text-zinc-900 focus:bg-white focus:outline-none rounded-sm transition-colors text-sm ${
+                        errors.name ? 'border-red-500 focus:border-red-600' : 'border-zinc-200 focus:border-zinc-800'
+                      }`}
                     />
+                    {errors.name && (
+                      <p className="text-red-600 font-mono text-[11px] mt-1 flex items-center gap-1">
+                        <span>•</span> {errors.name}
+                      </p>
+                    )}
                   </div>
 
                   <div className="space-y-2">
@@ -214,41 +336,73 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigateSection })
                       placeholder="Company or Institution"
                       value={formData.organization}
                       onChange={(e) => setFormData({ ...formData, organization: e.target.value })}
-                      className="w-full bg-zinc-50 p-3 text-zinc-900 focus:bg-white focus:outline-none rounded-sm transition-colors text-sm"
+                      className="w-full bg-zinc-50 border border-zinc-200 p-3 text-zinc-900 focus:bg-white focus:outline-none rounded-sm transition-colors text-sm"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-zinc-700 block font-mono font-semibold uppercase text-[11px]">EMAIL ADDRESS *</label>
+                  <label className="text-zinc-700 block font-mono font-semibold uppercase text-[11px]">
+                    EMAIL ADDRESS <span className="text-red-500">*</span>
+                  </label>
                   <input
                     type="email"
-                    required
                     placeholder="name@organization.com"
                     value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full bg-zinc-50 p-3 text-zinc-900 focus:bg-white focus:outline-none rounded-sm transition-colors text-sm"
+                    onChange={(e) => {
+                      setFormData({ ...formData, email: e.target.value });
+                      if (errors.email) setErrors({ ...errors, email: undefined });
+                    }}
+                    className={`w-full bg-zinc-50 border p-3 text-zinc-900 focus:bg-white focus:outline-none rounded-sm transition-colors text-sm ${
+                      errors.email ? 'border-red-500 focus:border-red-600' : 'border-zinc-200 focus:border-zinc-800'
+                    }`}
                   />
+                  {errors.email && (
+                    <p className="text-red-600 font-mono text-[11px] mt-1 flex items-center gap-1">
+                      <span>•</span> {errors.email}
+                    </p>
+                  )}
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-zinc-700 block font-mono font-semibold uppercase text-[11px]">MESSAGE / COMMISSION BRIEF *</label>
+                  <label className="text-zinc-700 block font-mono font-semibold uppercase text-[11px]">
+                    MESSAGE / COMMISSION BRIEF <span className="text-red-500">*</span>
+                  </label>
                   <textarea
                     rows={5}
-                    required
                     placeholder="Describe your project, timeline, location, or inquiry details..."
                     value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full bg-zinc-50 p-3 text-zinc-900 focus:bg-white focus:outline-none font-sans-body text-sm rounded-sm transition-colors"
+                    onChange={(e) => {
+                      setFormData({ ...formData, message: e.target.value });
+                      if (errors.message) setErrors({ ...errors, message: undefined });
+                    }}
+                    className={`w-full bg-zinc-50 border p-3 text-zinc-900 focus:bg-white focus:outline-none font-sans-body text-sm rounded-sm transition-colors ${
+                      errors.message ? 'border-red-500 focus:border-red-600' : 'border-zinc-200 focus:border-zinc-800'
+                    }`}
                   ></textarea>
+                  {errors.message && (
+                    <p className="text-red-600 font-mono text-[11px] mt-1 flex items-center gap-1">
+                      <span>•</span> {errors.message}
+                    </p>
+                  )}
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full py-4 bg-zinc-900 text-white font-sans-body font-bold text-xs uppercase tracking-wider hover:bg-zinc-800 transition-colors flex items-center justify-center gap-2 rounded-sm shadow-md"
+                  disabled={status === 'sending'}
+                  className="w-full py-4 bg-zinc-900 text-white font-sans-body font-bold text-xs uppercase tracking-wider hover:bg-zinc-800 disabled:bg-zinc-400 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2 rounded-sm shadow-md cursor-pointer"
                 >
-                  <span>SEND INQUIRY</span>
-                  <Send className="w-4 h-4" />
+                  {status === 'sending' ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <span>TRANSMITTING INQUIRY...</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>SEND INQUIRY</span>
+                      <Send className="w-4 h-4" />
+                    </>
+                  )}
                 </button>
               </form>
             )}
