@@ -1,0 +1,14 @@
+<IfModule mod_headers.c>
+    # Content Security Policy: Allows necessary scripts, inline execution, and eval for Vite/React
+    Header set Content-Security-Policy "default-src 'self' 'unsafe-inline' 'unsafe-eval' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:;"
+</IfModule>
+
+# Handle React Single Page Application (SPA) Routing
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+    RewriteRule ^index\.html$ - [L]
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule . /index.html [L]
+</IfModule>
