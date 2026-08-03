@@ -75,7 +75,7 @@ export const WorksSection: React.FC<WorksSectionProps> = ({
                 </button>
 
                 <div className="text-xs font-mono text-zinc-300 bg-black/40 backdrop-blur-xs px-3 py-2 rounded-sm">
-                  <span className="text-white font-semibold">{featuredProject.location}</span> | {featuredProject.year}
+                  <span className="text-white font-semibold">{featuredProject.location}</span>{featuredProject.year ? ` | ${featuredProject.year}` : ''}
                 </div>
               </div>
             </div>
@@ -142,7 +142,7 @@ export const WorksSection: React.FC<WorksSectionProps> = ({
                 <div className="p-6 space-y-3 flex-1 flex flex-col justify-between bg-white">
                   <div>
                     <div className="text-xs font-mono text-zinc-400 mb-1">
-                      {project.location} • {project.year}
+                      {project.location}{project.year ? ` • ${project.year}` : ''}
                     </div>
                     {project.role && (
                       <div className="text-[11px] font-mono font-bold text-zinc-800 uppercase tracking-wide mb-1.5 line-clamp-1">

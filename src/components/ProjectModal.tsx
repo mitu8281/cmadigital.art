@@ -35,7 +35,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
           <div className="flex items-center gap-3">
             <span className="text-zinc-900 font-bold uppercase">{project.title}</span>
             <span className="text-zinc-300">•</span>
-            <span className="text-zinc-500">{project.location} ({project.year})</span>
+            <span className="text-zinc-500">{project.location}{project.year ? ` (${project.year})` : ''}</span>
           </div>
           <button
             onClick={onClose}
@@ -91,8 +91,8 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
           {project.specs && (
             <div className="bg-zinc-50 p-6 rounded-sm border border-zinc-100 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 font-mono text-xs">
               <div>
-                <span className="text-zinc-400 block text-[10px] uppercase font-semibold">LOCATION &amp; YEAR</span>
-                <span className="font-bold text-zinc-900">{project.location} ({project.year})</span>
+                <span className="text-zinc-400 block text-[10px] uppercase font-semibold">{project.year ? 'LOCATION & YEAR' : 'LOCATION'}</span>
+                <span className="font-bold text-zinc-900">{project.location}{project.year ? ` (${project.year})` : ''}</span>
               </div>
               <div>
                 <span className="text-zinc-400 block text-[10px] uppercase font-semibold">CLIENT / COMMISSIONER</span>
