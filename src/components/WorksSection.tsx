@@ -181,10 +181,13 @@ export const WorksSection: React.FC<WorksSectionProps> = ({
           </div>
           <div className="flex flex-wrap justify-center items-center gap-x-8 gap-y-4 font-playfair font-bold text-sm md:text-base text-zinc-700">
             {CLIENT_LOGOS.map((logo, idx) => (
-              <div key={idx} className="flex items-center gap-3 hover:text-zinc-900 transition-colors cursor-default">
-                <span>{logo}</span>
+              <div key={idx} className="flex items-center gap-2 hover:text-zinc-900 transition-colors cursor-default">
+                <span>{logo.name}</span>
+                <span className="text-[11px] font-mono font-medium text-zinc-400 bg-zinc-100 border border-zinc-200 px-1.5 py-0.5 rounded-xs">
+                  {logo.year}
+                </span>
                 {idx < CLIENT_LOGOS.length - 1 && (
-                  <span className="text-zinc-300">•</span>
+                  <span className="text-zinc-300 ml-2">•</span>
                 )}
               </div>
             ))}

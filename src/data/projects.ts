@@ -305,15 +305,20 @@ export const PROJECTS: Project[] = [
   }
 ];
 
-export const CLIENT_LOGOS = [
-  'ROYAL OPERA HOUSE LONDON',
-  'VENICE BIENNALE',
-  'LAHORE BIENNALE',
-  'PAK CHINA CULTURAL CENTER',
-  'PUNJAB TOURISM',
-  'LUX STYLE AWARDS',
-  'NEO HUM BRIDAL COUTURE',
-  'CENTRIC MARQUE ARTS'
+export interface ClientLogo {
+  name: string;
+  year: string;
+}
+
+export const CLIENT_LOGOS: ClientLogo[] = [
+  { name: 'VENICE BIENNALE', year: '2026' },
+  { name: 'PUNJAB TOURISM', year: '2026' },
+  { name: 'PAK CHINA CULTURAL CENTER', year: '2026' },
+  { name: 'NEO HUM BRIDAL COUTURE', year: '2024' },
+  { name: '1 MINUTE PROJECTION MAPPING TOKYO', year: '2021' },
+  { name: 'LAHORE BIENNALE 02', year: '2020' },
+  { name: 'LAHORE BIENNALE 01', year: '2018' },
+  { name: 'ROYAL OPERA HOUSE LONDON', year: '2016' }
 ];
 
 
