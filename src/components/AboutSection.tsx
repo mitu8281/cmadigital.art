@@ -108,7 +108,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigateSection })
             <article className="bg-zinc-50/80 rounded-sm p-6 shadow-sm flex flex-col md:flex-row gap-6 items-center">
               <div className="w-32 h-40 bg-zinc-100 rounded-sm overflow-hidden flex-shrink-0">
                 <img
-                  src="https://cmadigital.art/wp-content/uploads/2021/08/seema.png"
+                  src="https://www.cmadigital.art/assets/artist/Seema_Hameed_founder.webp"
                   alt="Seema Hameed Founder"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover object-top"

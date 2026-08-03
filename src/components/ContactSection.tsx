@@ -279,6 +279,21 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prepopulatedProj
               </h3>
 
               <div className="space-y-3">
+                {/* Founder & Executive Curation */}
+                <div className="flex items-center gap-3 p-3 bg-white border border-zinc-200 rounded-sm">
+                  <img
+                    src="https://www.cmadigital.art/assets/artist/Seema_Hameed_founder.webp"
+                    alt="Seema Hameed - Founder &amp; Managing Director"
+                    referrerPolicy="no-referrer"
+                    className="w-12 h-14 object-cover object-top rounded-xs flex-shrink-0 border border-zinc-100"
+                  />
+                  <div>
+                    <div className="text-[10px] text-zinc-500 font-semibold uppercase tracking-wider">FOUNDER &amp; MANAGING DIRECTOR</div>
+                    <div className="text-zinc-900 font-bold font-playfair text-sm">Seema Hameed</div>
+                    <div className="text-zinc-500 text-[11px] font-sans-body">Executive Curation &amp; International Strategy</div>
+                  </div>
+                </div>
+
                 <div className="flex items-center gap-3 text-zinc-800 p-3 bg-white border border-zinc-200 rounded-sm">
                   <Mail className="w-4 h-4 text-[#E59400]" />
                   <div>
