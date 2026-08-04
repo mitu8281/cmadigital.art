@@ -65,7 +65,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigateSection })
      * Set VITE_WEB3FORMS_ACCESS_KEY in your .env file or environment variables.
      * Get a free key at https://web3forms.com
      */
-    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || 'YOUR_WEB3FORMS_ACCESS_KEY';
+    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || '5d392130-8992-46a1-9030-bd6408dd6c60';
 
     try {
       const response = await fetch('https://api.web3forms.com/submit', {
